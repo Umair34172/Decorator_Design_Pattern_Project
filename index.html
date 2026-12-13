@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoffeeCraft | Craft Your Perfect Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#home">☕ CoffeeCraft</a>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#customize">Customize</a>
+    <a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero">
+    <div class="hero-text">
+      <h1>Craft Your Perfect Coffee</h1>
+      <p>Pick a classic coffee, then stack on milk, chocolate, caramel and cream. Watch the price update with every topping you add.</p>
+      <a class="btn big" href="#menu">Order Now</a>
+    </div>
+    <img class="hero-img" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="A cup of coffee on a wooden table">
+  </section>
+
+  <section class="section">
+    <h2>Featured favorites</h2>
+    <div id="featured-grid" class="grid"></div>
+  </section>
+
+  <section id="menu" class="section alt">
+    <h2>Our coffee menu</h2>
+    <p class="lead">Four classics, brewed fresh. Choose one to start customizing.</p>
+    <div id="menu-grid" class="grid four"></div>
+  </section>
+
+  <section id="customize" class="section">
+    <h2>Customize your coffee</h2>
+
+    <div id="custom-empty" class="empty">
+      <p>You haven't picked a coffee yet.</p>
+      <a class="btn" href="#menu">Choose a coffee</a>
+    </div>
+
+    <div id="custom-panel" class="custom" hidden>
+      <div class="panel">
+        <div class="selected">
+          <img id="sel-img" src="" alt="Selected coffee">
+          <div><h3 id="sel-name"></h3><span id="sel-base" class="muted"></span><br><a href="#menu">Change coffee</a></div>
+        </div>
+        <h3>Add toppings</h3>
+        <div id="topping-grid" class="toppings"></div>
+        <h3>Selected toppings</h3>
+        <div id="chips" class="chips"></div>
+        <div class="live">
+          <div><span class="muted">Your coffee</span><p id="live-desc"></p></div>
+          <div class="live-price" id="live-price"></div>
+        </div>
+      </div>
+
+      <aside class="panel summary">
+        <h3>Order summary</h3>
+        <ul id="sum-lines" class="lines"></ul>
+        <div class="total"><span>Total</span><strong id="sum-total"></strong></div>
+        <button class="btn big" data-action="place">Place Order</button>
+        <button class="btn ghost" data-action="clear">Clear Order</button>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about" class="section alt about">
+    <h2>About CoffeeCraft</h2>
+    <p>CoffeeCraft is a coffee ordering app built around one idea: every cup should be yours. Start with a base coffee, then add extras one at a time. Each extra changes the description and the price straight away, and you can take any of them off again.</p>
+    <p>Under the hood, every topping is a Decorator class that wraps your coffee. This is a university project that shows the Decorator Design Pattern with plain JavaScript classes.</p>
+  </section>
+</main>
+
+<footer>© CoffeeCraft · Built with HTML, CSS and JavaScript</footer>
+
+<div id="toast" class="toast" role="status"></div>
+
+<div id="confirm" class="overlay" hidden>
+  <div class="receipt" role="dialog" aria-modal="true" aria-labelledby="ok-title">
+    <div class="tick">✓</div>
+    <h2 id="ok-title">Order placed!</h2>
+    <p class="muted">Order number <strong id="order-no"></strong></p>
+    <p id="receipt-desc" class="rdesc"></p>
+    <ul id="receipt-lines" class="lines"></ul>
+    <div class="total"><span>Final amount</span><strong id="receipt-total"></strong></div>
+    <p class="muted small" id="receipt-time"></p>
+    <button id="back-btn" class="btn big" data-action="back">Back to Menu</button>
+  </div>
+</div>
+
+<!-- Load order matters: base coffee -> decorators -> UI -->
+<script src="js/coffee.js"></script>
+<script src="js/decorators.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
